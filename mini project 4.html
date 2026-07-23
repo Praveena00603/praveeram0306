@@ -1,0 +1,82 @@
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout Form</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        input, textarea{
+            width: 250px;
+            padding: 10px;
+            margin: 8px;
+        }
+
+        button{
+            padding: 10px 20px;
+        }
+
+        #message{
+            font-weight: bold;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Checkout Form</h2>
+
+<textarea id="address" placeholder="Enter Address"></textarea>
+
+<br>
+
+<input type="text" id="phone" placeholder="Enter Phone Number">
+
+<br>
+
+<input type="text" id="pincode" placeholder="Enter Pincode">
+
+<br><br>
+
+<button onclick="validate()">Place Order</button>
+
+<p id="message"></p>
+
+<script>
+
+function validate(){
+
+    let address = document.getElementById("address").value;
+    let phone = document.getElementById("phone").value;
+    let pincode = document.getElementById("pincode").value;
+
+    if(address == ""){
+        document.getElementById("message").style.color = "red";
+        document.getElementById("message").innerHTML = "Address is required";
+    }
+
+    else if(phone == ""){
+        document.getElementById("message").style.color = "red";
+        document.getElementById("message").innerHTML = "Phone Number is required";
+    }
+
+    else if(pincode == ""){
+        document.getElementById("message").style.color = "red";
+        document.getElementById("message").innerHTML = "Pincode is required";
+    }
+
+    else{
+        document.getElementById("message").style.color = "green";
+        document.getElementById("message").innerHTML = "Order Placed Successfully";
+    }
+
+}
+
+</script>
+
+</body>
+</html>

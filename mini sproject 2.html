@@ -1,0 +1,93 @@
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form Validation</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        input{
+            width: 250px;
+            padding: 10px;
+            margin: 8px;
+        }
+
+        button{
+            padding: 10px 20px;
+        }
+
+        #message{
+            font-weight: bold;
+            margin-top: 15px;
+        }
+    </style>
+
+</head>
+<body>
+
+<h2>Registration Form</h2>
+
+<input type="text" id="name" placeholder="Enter Name">
+
+<br>
+
+<input type="email" id="email" placeholder="Enter Email">
+
+<br>
+
+<input type="text" id="phone" placeholder="Enter Phone Number">
+
+<br>
+
+<input type="password" id="password" placeholder="Enter Password">
+
+<br><br>
+
+<button onclick="validate()">Register</button>
+
+<p id="message"></p>
+
+<script>
+
+function validate(){
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let phone = document.getElementById("phone").value;
+    let password = document.getElementById("password").value;
+
+    if(name == ""){
+        document.getElementById("message").style.color = "red";
+        document.getElementById("message").innerHTML = "Name is required";
+    }
+
+    else if(email == "" || !email.includes("@")){
+        document.getElementById("message").style.color = "red";
+        document.getElementById("message").innerHTML = "Enter a valid email";
+    }
+
+    else if(phone == ""){
+        document.getElementById("message").style.color = "red";
+        document.getElementById("message").innerHTML = "Phone number is required";
+    }
+
+    else if(password.length < 6){
+        document.getElementById("message").style.color = "red";
+        document.getElementById("message").innerHTML = "Password must be at least 6 characters";
+    }
+
+    else{
+        document.getElementById("message").style.color = "green";
+        document.getElementById("message").innerHTML = "Registration Successful";
+    }
+
+}
+
+</script>
+
+</body>
+</html>

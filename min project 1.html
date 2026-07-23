@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Form Validation</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        input{
+            width: 250px;
+            padding: 10px;
+            margin: 8px;
+        }
+
+        button{
+            padding: 10px 20px;
+        }
+
+        #message{
+            color: red;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Login Form</h2>
+
+<input type="text" id="username" placeholder="Enter Username">
+
+<br>
+
+<input type="password" id="password" placeholder="Enter Password">
+
+<br><br>
+
+<button onclick="validate()">Login</button>
+
+<p id="message"></p>
+
+<script>
+
+function validate(){
+
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+
+    if(username == ""){
+        document.getElementById("message").innerHTML = "Username is required";
+    }
+    else if(password == ""){
+        document.getElementById("message").innerHTML = "Password is required";
+    }
+    else if(password.length < 6){
+        document.getElementById("message").innerHTML = "Password must be at least 6 characters";
+    }
+    else{
+        document.getElementById("message").style.color = "green";
+        document.getElementById("message").innerHTML = "Login Successful";
+    }
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Admission Form</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        input{
+            width: 250px;
+            padding: 10px;
+            margin: 8px;
+        }
+
+        button{
+            padding: 10px 20px;
+        }
+
+        #message{
+            font-weight: bold;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Student Admission Form</h2>
+
+<input type="text" id="name" placeholder="Enter Name">
+
+<br>
+
+<input type="number" id="age" placeholder="Enter Age">
+
+<br>
+
+<input type="text" id="course" placeholder="Enter Course">
+
+<br><br>
+
+<button onclick="validate()">Submit</button>
+
+<p id="message"></p>
+
+<script>
+
+function validate(){
+
+    let name = document.getElementById("name").value;
+    let age = document.getElementById("age").value;
+    let course = document.getElementById("course").value;
+
+    if(name == ""){
+        document.getElementById("message").style.color = "red";
+        document.getElementById("message").innerHTML = "Name is required";
+    }
+
+    else if(age == ""){
+        document.getElementById("message").style.color = "red";
+        document.getElementById("message").innerHTML = "Age is required";
+    }
+
+    else if(age < 18){
+        document.getElementById("message").style.color = "red";
+        document.getElementById("message").innerHTML = "Age must be 18 or above";
+    }
+
+    else if(course == ""){
+        document.getElementById("message").style.color = "red";
+        document.getElementById("message").innerHTML = "Course is required";
+    }
+
+    else{
+        document.getElementById("message").style.color = "green";
+        document.getElementById("message").innerHTML = "Admission Successful";
+    }
+
+}
+
+</script>
+
+</body>
+</html>
